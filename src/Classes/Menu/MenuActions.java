@@ -62,7 +62,7 @@ public class MenuActions {
         }
 
         System.out.println(menuHelper.stringSeparator());
-        System.out.println("1. Изменить напиток");
+        System.out.println("1. Изменить элемент в напитке");
         System.out.println("2. Удалить элемент в напитке");
         System.out.println("3. Добавить элемент в напиток");
 
@@ -120,8 +120,6 @@ public class MenuActions {
     public void printBeveragesMenu() {
         System.out.println(menuHelper.stringSeparator("ВСЕ НАПИТКИ"));
         printBeveragesList(false, false);
-
-        return;
     }
 
     private void changeBeverageElement(Beverage beverage) {
@@ -135,7 +133,7 @@ public class MenuActions {
         
         IElement element;
         while (true) {
-            System.out.print("Введите номер ингредиента к изменению: ");
+            System.out.print("Введите номер элемента к изменению: ");
             int choice = input.inputInt();
 
             if (choice > beverage.getElements().size()) {
@@ -147,62 +145,9 @@ public class MenuActions {
             break;
         }
 
-        System.out.println(menuHelper.stringSeparator());
-        System.out.println("1. Добавить");
-        System.out.println("2. Вскипятить");
-        System.out.println("3. Перемолоть");
-        System.out.println("4. Перемешать");
-        System.out.println("5. Пролить");
-        System.out.println("6. Взбить");
-
-        while (true) {
-            System.out.println(menuHelper.stringSeparator());
-            System.out.print("Выберите действие: ");
-
-            int choice = input.inputInt();
-            List<Ingredient> ingredients = new ArrayList<>();
-            switch (choice) {
-                case 1:
-                    ingredients = customersIngredientsChoice();
-                    Add add = new Add(ingredients);
-                    if (!add.getIngredients().isEmpty())
-                        beverage.changeElement(element, add);
-                    break;
-                case 2:
-                    ingredients = customersIngredientsChoice();
-                    Boil boil = new Boil(ingredients);
-                    if (!boil.getIngredients().isEmpty())
-                        beverage.changeElement(element, boil);
-                    break;
-                case 3:
-                    ingredients = customersIngredientsChoice();
-                    Grind grind = new Grind(ingredients);
-                    if (!grind.getIngredients().isEmpty())
-                        beverage.changeElement(element, grind);
-                    break;
-                case 4:
-                    ingredients = customersIngredientsChoice();
-                    Mix mix = new Mix(ingredients);
-                    if (!mix.getIngredients().isEmpty())
-                        beverage.changeElement(element, mix);
-                    break;
-                case 5:
-                    ingredients = customersIngredientsChoice();
-                    Pour pour = new Pour(ingredients);
-                    if (!pour.getIngredients().isEmpty())
-                        beverage.changeElement(element, pour);
-                    break;
-                case 6:
-                    ingredients = customersIngredientsChoice();
-                    Shake shake = new Shake(ingredients);
-                    if (!shake.getIngredients().isEmpty())
-                        beverage.changeElement(element, shake);
-                    break;
-                default:
-                    System.out.println(menuHelper.errorChoice());
-                    continue;
-            }
-            break;
+        IElement newElement = buildActionMenu();
+        if (newElement != null) {
+            beverage.changeElement(element, newElement);
         }
     }
 
@@ -230,66 +175,15 @@ public class MenuActions {
         }
 
         beverage.delElement(element);
-        return;
     }
 
     private void addElementToBeverage(Beverage beverage) {
-        System.out.println(menuHelper.stringSeparator());
-        System.out.println("1. Добавить");
-        System.out.println("2. Вскипятить");
-        System.out.println("3. Перемолоть");
-        System.out.println("4. Перемешать");
-        System.out.println("5. Пролить");
-        System.out.println("6. Взбить");
-
         while (true) {
-            System.out.println(menuHelper.stringSeparator());
-            System.out.print("Выберите действие: ");
-
-            int choice = input.inputInt();
-            List<Ingredient> ingredients = new ArrayList<>();
-            switch (choice) {
-                case 1:
-                    ingredients = customersIngredientsChoice();
-                    Add add = new Add(ingredients);
-                    if (!add.getIngredients().isEmpty())
-                        beverage.addElement(add);
-                    break;
-                case 2:
-                    ingredients = customersIngredientsChoice();
-                    Boil boil = new Boil(ingredients);
-                    if (!boil.getIngredients().isEmpty())
-                        beverage.addElement(boil);
-                    break;
-                case 3:
-                    ingredients = customersIngredientsChoice();
-                    Grind grind = new Grind(ingredients);
-                    if (!grind.getIngredients().isEmpty())
-                        beverage.addElement(grind);
-                    break;
-                case 4:
-                    ingredients = customersIngredientsChoice();
-                    Mix mix = new Mix(ingredients);
-                    if (!mix.getIngredients().isEmpty())
-                        beverage.addElement(mix);
-                    break;
-                case 5:
-                    ingredients = customersIngredientsChoice();
-                    Pour pour = new Pour(ingredients);
-                    if (!pour.getIngredients().isEmpty())
-                        beverage.addElement(pour);
-                    break;
-                case 6:
-                    ingredients = customersIngredientsChoice();
-                    Shake shake = new Shake(ingredients);
-                    if (!shake.getIngredients().isEmpty())
-                        beverage.addElement(shake);
-                    break;
-                default:
-                    System.out.println(menuHelper.errorChoice());
-                    continue;
+            IElement newElement = buildActionMenu();
+            if (newElement != null) {
+                beverage.addElement(newElement);
             }
-            
+
             boolean continueAddingActions;
             while (true) {
                 System.out.println(menuHelper.stringSeparator());
@@ -300,15 +194,12 @@ public class MenuActions {
                         choiceAdd.equalsIgnoreCase("yes") || choiceAdd.equalsIgnoreCase("y")) {
                     continueAddingActions = true;
                     break;
-                }
-                else if (choiceAdd.equalsIgnoreCase("нет") || choiceAdd.equalsIgnoreCase("н") ||
+                } else if (choiceAdd.equalsIgnoreCase("нет") || choiceAdd.equalsIgnoreCase("н") ||
                         choiceAdd.equalsIgnoreCase("no") || choiceAdd.equalsIgnoreCase("n")) {
                     continueAddingActions = false;
                     break;
-                }
-                else {
+                } else {
                     System.out.println(menuHelper.errorChoice());
-                    continue;
                 }
             }
 
@@ -318,24 +209,132 @@ public class MenuActions {
         }
     }
 
-    private void printBeveragesList(boolean numerable, boolean withExit) {
-        if (!numerable) {
-            for (Beverage beverage : dataBase.getBeverages()) {
-                System.out.println(beverage.toString());
-            }
-        }
-        else {
-            int num = 1;
-            for (Beverage beverage : dataBase.getBeverages()) {
-                System.out.println(num++ + ". " + beverage.toString());
-            }
-            if (withExit) System.out.println(num + ". Назад");
-        }
+    /**
+     * Показывает меню выбора действия, возвращает построенный IElement (Action).
+     * Возвращает null, если ничего не было создано.
+     */
+    private IElement buildActionMenu() {
+        System.out.println(menuHelper.stringSeparator());
+        System.out.println("Выберите действие:");
+        System.out.println("1. Добавить");
+        System.out.println("2. Вскипятить");
+        System.out.println("3. Перемолоть");
+        System.out.println("4. Перемешать");
+        System.out.println("5. Пролить");
+        System.out.println("6. Взбить");
 
-        return;
+        while (true) {
+            System.out.println(menuHelper.stringSeparator());
+            System.out.print("Введите номер: ");
+            int choice = input.inputInt();
+
+            List<IElement> elements = collectElements();
+
+            switch (choice) {
+                case 1: {
+                    Add add = new Add(elements);
+                    if (!add.getElements().isEmpty()) return add;
+                    System.out.println("Не удалось создать действие - нет подходящих элементов.");
+                    return null;
+                }
+                case 2: {
+                    Boil boil = new Boil(elements);
+                    if (!boil.getElements().isEmpty()) return boil;
+                    System.out.println("Не удалось создать действие - нет подходящих элементов.");
+                    return null;
+                }
+                case 3: {
+                    Grind grind = new Grind(elements);
+                    if (!grind.getElements().isEmpty()) return grind;
+                    System.out.println("Не удалось создать действие - нет подходящих элементов.");
+                    return null;
+                }
+                case 4: {
+                    Mix mix = new Mix(elements);
+                    if (!mix.getElements().isEmpty()) return mix;
+                    System.out.println("Не удалось создать действие - нет подходящих элементов.");
+                    return null;
+                }
+                case 5: {
+                    Pour pour = new Pour(elements);
+                    if (!pour.getElements().isEmpty()) return pour;
+                    System.out.println("Не удалось создать действие - нет подходящих элементов.");
+                    return null;
+                }
+                case 6: {
+                    Shake shake = new Shake(elements);
+                    if (!shake.getElements().isEmpty()) return shake;
+                    System.out.println("Не удалось создать действие - нет подходящих элементов.");
+                    return null;
+                }
+                default:
+                    System.out.println(menuHelper.errorChoice());
+            }
+        }
     }
 
-    private List<Ingredient> customersIngredientsChoice() {
+    /**
+     * Собирает список IElement для передачи в Action.
+     * Пользователь может добавить как простой Ingredient, так и другое Action (вложенное).
+     */
+    private List<IElement> collectElements() {
+        List<IElement> result = new ArrayList<>();
+
+        while (true) {
+            System.out.println(menuHelper.stringSeparator());
+            System.out.println("Что добавить как элемент?");
+            System.out.println("1. Ингредиент");
+            System.out.println("2. Вложенное действие (результат другого действия)");
+
+            System.out.println(menuHelper.stringSeparator());
+            System.out.print("Введите номер: ");
+            int typeChoice = input.inputInt();
+
+            if (typeChoice == 1) {
+                Ingredient ingredient = chooseIngredient();
+                if (ingredient != null) {
+                    result.add(ingredient);
+                }
+            } else if (typeChoice == 2) {
+                System.out.println("Создайте вложенное действие:");
+                IElement nested = buildActionMenu();
+                if (nested != null) {
+                    result.add(nested);
+                }
+            } else {
+                System.out.println(menuHelper.errorChoice());
+                continue;
+            }
+
+            boolean continueAdding;
+            while (true) {
+                System.out.println(menuHelper.stringSeparator());
+                System.out.println("Добавить ещё один элемент? (да/нет)");
+                String answer = input.inputString();
+
+                if (answer.equalsIgnoreCase("да") || answer.equalsIgnoreCase("д") ||
+                        answer.equalsIgnoreCase("yes") || answer.equalsIgnoreCase("y")) {
+                    continueAdding = true;
+                    break;
+                } else if (answer.equalsIgnoreCase("нет") || answer.equalsIgnoreCase("н") ||
+                        answer.equalsIgnoreCase("no") || answer.equalsIgnoreCase("n")) {
+                    continueAdding = false;
+                    break;
+                } else {
+                    System.out.println(menuHelper.errorChoice());
+                }
+            }
+
+            if (!continueAdding) break;
+        }
+
+        return result;
+    }
+
+    /**
+     * Пользователь выбирает конкретный ингредиент и его количество.
+     */
+    private Ingredient chooseIngredient() {
         System.out.println(menuHelper.stringSeparator());
         System.out.println("1. Вода");
         System.out.println("2. Кофейное зерно");
@@ -343,64 +342,37 @@ public class MenuActions {
         System.out.println("4. Молоко");
         System.out.println("5. Сироп");
 
-        List<Ingredient> ingredients = new ArrayList<>();
         while (true) {
             System.out.println(menuHelper.stringSeparator());
             System.out.print("Выберите ингредиент: ");
             int ingredientChoice = input.inputInt();
 
-            System.out.println(menuHelper.stringSeparator());
             System.out.print("Введите количество (в граммах): ");
-            double netWeigth = input.inputDouble();
+            double netWeight = input.inputDouble();
 
             switch (ingredientChoice) {
-                case 1:
-                    ingredients.add(new Water(netWeigth));
-                    break;
-                case 2:
-                    ingredients.add(new CoffeeBean(netWeigth));
-                    break;
-                case 3:
-                    ingredients.add(new Ice(netWeigth));
-                    break;
-                case 4:
-                    ingredients.add(new Milk(netWeigth));
-                    break;
-                case 5:
-                    ingredients.add(new Syrup(netWeigth));
-                    break;
+                case 1: return new Water(netWeight);
+                case 2: return new CoffeeBean(netWeight);
+                case 3: return new Ice(netWeight);
+                case 4: return new Milk(netWeight);
+                case 5: return new Syrup(netWeight);
                 default:
                     System.out.println(menuHelper.errorChoice());
-                    continue;
-            }
-
-            boolean continueAddingIngredients;
-            while (true) {
-                System.out.println(menuHelper.stringSeparator());
-                System.out.println("Желаете ли вы добавить еще один ингредиент (да/нет)?");
-                String choice = input.inputString();
-
-                if (choice.equalsIgnoreCase("да") || choice.equalsIgnoreCase("д") ||
-                        choice.equalsIgnoreCase("yes") || choice.equalsIgnoreCase("y")) {
-                    continueAddingIngredients = true;
-                    break;
-                }
-                else if (choice.equalsIgnoreCase("нет") || choice.equalsIgnoreCase("н") ||
-                        choice.equalsIgnoreCase("no") || choice.equalsIgnoreCase("n")) {
-                    continueAddingIngredients = false;
-                    break;
-                }
-                else {
-                    System.out.println(menuHelper.errorChoice());
-                    continue;
-                }
-            }
-
-            if (!continueAddingIngredients) {
-                break;
             }
         }
+    }
 
-        return ingredients;
+    private void printBeveragesList(boolean numerable, boolean withExit) {
+        if (!numerable) {
+            for (Beverage beverage : dataBase.getBeverages()) {
+                System.out.println(beverage.toString());
+            }
+        } else {
+            int num = 1;
+            for (Beverage beverage : dataBase.getBeverages()) {
+                System.out.println(num++ + ". " + beverage.toString());
+            }
+            if (withExit) System.out.println(num + ". Назад");
+        }
     }
 }
